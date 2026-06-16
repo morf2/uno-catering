@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8f8f4;
+  --foreground: #465a45;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  background-color: var(--background);
+  background-image: url("/images/background.svg");
+  background-repeat: repeat;
+  background-size: cover;
+
+  color: var(--foreground);
+  font-family: var(--font-montserrat), sans-serif;
+}

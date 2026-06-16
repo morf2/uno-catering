@@ -1,0 +1,777 @@
+/* ==========================================
+   GLOBAL
+========================================== */
+
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.desktop-menu {
+  display: flex;
+}
+
+.desktop-order-btn {
+  display: block;
+}
+
+.mobile-burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #465a45;
+  flex-shrink: 0;
+  z-index: 9999;
+}
+
+/* Ноутбуки */
+
+@media (max-width: 1440px) {
+  .desktop-menu {
+    gap: 32px !important;
+  }
+}
+
+/* Планшеты и ниже */
+
+@media (max-width: 1200px) {
+  .desktop-menu {
+    display: none !important;
+  }
+
+  .desktop-order-btn {
+    display: none !important;
+  }
+
+  .mobile-burger {
+    display: flex !important;
+  }
+}
+
+/* Десктоп */
+
+@media (min-width: 1201px) {
+  .desktop-menu {
+    display: flex !important;
+  }
+
+  .desktop-order-btn {
+    display: block !important;
+  }
+
+  .mobile-burger {
+    display: none !important;
+  }
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.hero-section {
+  overflow: hidden;
+}
+
+.hero-wrapper {
+  gap: 40px;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-title span {
+  display: block;
+}
+
+@media (max-width: 1200px) {
+  .hero-wrapper {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .hero-title span {
+    font-size: clamp(60px, 7vw, 96px);
+  }
+
+  .hero-images {
+    transform: scale(0.85);
+    transform-origin: right top;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding-top: 120px !important;
+  }
+
+  .hero-wrapper {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-title span {
+    font-size: clamp(42px, 12vw, 72px);
+    line-height: 0.95;
+  }
+
+  .hero-subtitle {
+    margin-top: 20px !important;
+    font-size: 18px !important;
+  }
+
+  .hero-button {
+    width: 220px !important;
+    height: 68px !important;
+    margin: 24px auto 0 auto !important;
+    font-size: 18px !important;
+  }
+
+  .hero-images {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title span {
+    font-size: clamp(34px, 11vw, 52px);
+  }
+
+  .hero-button {
+    width: 200px !important;
+    height: 62px !important;
+    font-size: 16px !important;
+  }
+}
+
+/* ==========================================
+   ABOUT
+========================================== */
+
+@media (max-width: 768px) {
+  .about-wrapper {
+    flex-direction: column !important;
+    gap: 30px !important;
+  }
+
+  .about-image {
+    width: 100% !important;
+    max-width: 320px !important;
+    margin: 0 auto;
+  }
+}
+
+/* ==========================================
+   PACKAGES
+========================================== */
+
+@media (max-width: 1024px) {
+  .packages-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .package-card {
+    height: auto !important;
+    min-height: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .package-card {
+    padding: 24px !important;
+  }
+}
+
+/* ==========================================
+   MENU
+========================================== */
+
+@media (max-width: 768px) {
+  .menu-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ==========================================
+   CONDITIONS
+========================================== */
+
+@media (max-width: 768px) {
+  .conditions-wrapper {
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  .conditions-image {
+    width: 100% !important;
+    max-width: 280px !important;
+    margin: 0 auto;
+  }
+
+  .conditions-accordion {
+    width: 100% !important;
+  }
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+@media (max-width: 768px) {
+  .footer-wrapper {
+    flex-direction: column !important;
+    text-align: center;
+    gap: 24px !important;
+  }
+}
+
+/* ==========================================
+   MOBILE TYPOGRAPHY
+========================================== */
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: clamp(34px, 8vw, 56px);
+  }
+
+  h2 {
+    font-size: clamp(28px, 7vw, 42px);
+  }
+
+  p {
+    font-size: 16px;
+  }
+}
+
+
+/* =========================
+   DESKTOP HERO FIX
+========================= */
+
+@media (min-width: 1280px) {
+  .hero-wrapper {
+    max-width: 1440px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+  }
+
+  .hero-content {
+    max-width: 650px !important;
+  }
+
+  .hero-images {
+    width: 700px !important;
+    height: 620px !important;
+    transform: scale(1) !important;
+  }
+
+  .hero-title span {
+    font-size: 96px !important;
+  }
+}
+
+
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+@media (max-width: 1200px) {
+  .about-title {
+    font-size: clamp(64px, 8vw, 96px) !important;
+  }
+
+  .about-subtitle {
+    font-size: 24px !important;
+  }
+
+  .about-wrapper {
+    gap: 60px !important;
+  }
+
+  .about-image {
+    width: 520px !important;
+    height: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    padding-top: 120px !important;
+    padding-bottom: 80px !important;
+  }
+
+  .about-wrapper {
+    flex-direction: column !important;
+    margin-top: 60px !important;
+    gap: 40px !important;
+  }
+
+  .about-title {
+    font-size: clamp(42px, 12vw, 72px) !important;
+  }
+
+  .about-subtitle {
+    font-size: 18px !important;
+    line-height: 140% !important;
+    max-width: 100% !important;
+  }
+
+  .about-content {
+    max-width: 100% !important;
+    text-align: center;
+  }
+
+  .about-content div {
+    font-size: 20px !important;
+  }
+
+  .about-image {
+    width: 100% !important;
+    max-width: 420px !important;
+    height: auto !important;
+    border-radius: 32px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-title {
+    font-size: 56px !important;
+  }
+
+  .about-content div {
+    font-size: 18px !important;
+  }
+
+  .about-image {
+    border-radius: 24px !important;
+  }
+}
+
+/* =========================
+   HERO (ТВОИ ПРАВКИ)
+========================= */
+
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: auto !important;
+    padding-top: 110px !important;
+    padding-bottom: 60px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    min-height: auto !important;
+    padding-top: 100px !important;
+    padding-bottom: 40px !important;
+  }
+}
+
+
+/* =========================
+   PACKAGES SWIPER
+========================= */
+
+.packages-swiper {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.swiper {
+  padding-bottom: 50px;
+}
+
+.swiper-pagination {
+  position: relative !important;
+  margin-top: 24px;
+}
+
+.swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background: #a7bb9d !important;
+  opacity: 0.4;
+}
+
+.swiper-pagination-bullet-active {
+  background: #465a45 !important;
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .swiper-slide {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+
+
+
+/* =========================
+   MENU SWIPER
+========================= */
+
+.menu-swiper {
+  padding-bottom: 50px;
+}
+
+.menu-swiper .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background: #a7bb9d;
+  opacity: 0.4;
+}
+
+.menu-swiper .swiper-pagination-bullet-active {
+  background: #465a45;
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .menu-swiper {
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+
+
+/* =========================
+   CONDITIONS
+========================= */
+
+@media (max-width: 1024px) {
+  .conditions-wrapper {
+    gap: 60px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .conditions-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px !important;
+  }
+
+  .conditions-image {
+    width: 280px !important;
+  }
+
+  .conditions-text {
+    margin-top: 0 !important;
+    max-width: 100% !important;
+    text-align: center;
+    font-size: 18px !important;
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .conditions-image {
+    width: 240px !important;
+  }
+
+  .conditions-text {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+  }
+}
+
+
+
+/* =========================
+   УМЕНЬШАЕМ ОТСТУПЫ СЕКЦИЙ
+========================= */
+
+@media (max-width: 768px) {
+
+  #about,
+  #packages,
+  #menu {
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+  }
+
+  .hero-section {
+    padding-bottom: 40px !important;
+    min-height: auto !important;
+  }
+
+  .about-section {
+    padding-top: 60px !important;
+  }
+
+  .conditions-section {
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+  }
+}
+
+@media (max-width: 480px) {
+
+  #about,
+  #packages,
+  #menu {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+
+  .hero-section {
+    padding-bottom: 20px !important;
+  }
+
+  .conditions-section {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .packages-section,
+  .menu-section,
+  .conditions-section {
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .packages-section,
+  .menu-section,
+  .conditions-section {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+}
+
+
+
+/* =========================
+   FOOTER MOBILE
+========================= */
+
+@media (max-width: 768px) {
+  .footer-section {
+    margin-top: 60px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-section {
+    margin-top: 40px !important;
+  }
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+@media (max-width: 768px) {
+  .footer-section {
+    margin-top: 60px !important;
+    min-height: auto !important;
+    padding: 40px 20px !important;
+  }
+
+  .footer-section h2 {
+    font-size: 38px !important;
+    text-align: center;
+  }
+
+  .footer-section a[href^="tel"] {
+    font-size: 30px !important;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-section {
+    margin-top: 40px !important;
+    padding: 30px 20px !important;
+  }
+
+  .footer-section h2 {
+    font-size: 32px !important;
+  }
+
+  .footer-section a[href^="tel"] {
+    font-size: 24px !important;
+  }
+}
+
+
+
+/* =========================
+   MENU PAGES
+========================= */
+
+@media (max-width: 768px) {
+  .menu-page-wrapper {
+    padding: 20px !important;
+  }
+
+  .menu-page-title {
+    font-size: 42px !important;
+    text-align: center;
+    margin-bottom: 30px !important;
+  }
+
+  .menu-page-content {
+    flex-direction: column !important;
+    gap: 30px !important;
+  }
+
+  .menu-page-image {
+    width: 100% !important;
+  }
+
+  .menu-page-list {
+    width: 100% !important;
+    font-size: 18px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-page-title {
+    font-size: 34px !important;
+  }
+
+  .menu-page-list {
+    font-size: 16px !important;
+  }
+}
+
+
+/* =========================
+   MENU PAGES - АНИМАЦИИ
+========================= */
+
+/* Появление картинки */
+.menu-page-image {
+  animation: fadeUp 0.7s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Появление списка */
+.menu-page-list-items {
+  animation: fadeUp 0.7s ease 0.2s both;
+}
+
+/* Плавный зум картинки при наведении */
+.menu-page-image-img {
+  transition: transform 0.7s ease;
+}
+
+.menu-page-image-img:hover {
+  transform: scale(1.02);
+}
+
+/* Кнопка с эффектом при наведении */
+.menu-page-button {
+  transition: all 0.3s ease;
+}
+
+.menu-page-button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(63, 81, 60, 0.3);
+}
+
+.menu-page-button:active {
+  transform: scale(0.97);
+}
+
+/* =========================
+   АДАПТИВНОСТЬ
+========================= */
+
+@media (max-width: 768px) {
+  .menu-page-wrapper {
+    padding: 20px !important;
+  }
+
+  .menu-page-title {
+    font-size: 42px !important;
+    text-align: center;
+    margin-bottom: 30px !important;
+  }
+
+  .menu-page-content {
+    flex-direction: column !important;
+    gap: 30px !important;
+  }
+
+  .menu-page-image {
+    width: 100% !important;
+  }
+
+  .menu-page-list {
+    width: 100% !important;
+    font-size: 18px !important;
+  }
+
+  .menu-page-button {
+    width: 100% !important;
+    max-width: 271px;
+    margin: 20px auto 0 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-page-title {
+    font-size: 34px !important;
+  }
+
+  .menu-page-list {
+    font-size: 16px !important;
+  }
+}
+
+
+/* =========================
+   HOT DISHES - СПЕЦИАЛЬНАЯ СЕТКА
+========================= */
+
+@media (max-width: 768px) {
+  .hot-dishes-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+}
