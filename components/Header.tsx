@@ -2,7 +2,26 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import OrderModal from "./OrderModal";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const drawerLinks = [
+  { href: "#about", label: "О НАС" },
+  { href: "#packages", label: "ПАКЕТЫ" },
+  { href: "#menu", label: "МЕНЮ" },
+];
+
+const drawerContainerVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.15 } },
+};
+
+const drawerItemVariants = {
+  hidden: { opacity: 0, x: 24 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: EASE } },
+};
 
 export default function Header() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -71,30 +90,34 @@ export default function Header() {
               height={scrolled ? 60 : 88}
               priority
               style={{ width: "auto", height: "auto" }}
+              className="transition-all duration-500"
             />
           </a>
 
           <nav className="desktop-menu items-center gap-8">
-            <a href="#about" className="text-[18px] xl:text-[22px] font-bold text-[#465A45] transition hover:opacity-70">
+            <a href="#about" className="text-[18px] xl:text-[22px] font-bold text-[#465A45] transition-opacity duration-300 hover:opacity-70">
               О НАС
             </a>
-            <a href="#packages" className="text-[18px] xl:text-[22px] font-bold text-[#465A45] transition hover:opacity-70">
+            <a href="#packages" className="text-[18px] xl:text-[22px] font-bold text-[#465A45] transition-opacity duration-300 hover:opacity-70">
               ПАКЕТЫ
             </a>
-            <a href="#menu" className="text-[18px] xl:text-[22px] font-bold text-[#465A45] transition hover:opacity-70">
+            <a href="#menu" className="text-[18px] xl:text-[22px] font-bold text-[#465A45] transition-opacity duration-300 hover:opacity-70">
               МЕНЮ
             </a>
           </nav>
 
-          <button
+          <motion.button
             onClick={() => setIsModalOpen(true)}
-            className="desktop-order-btn rounded-full bg-[#B5C3A9] px-6 xl:px-8 py-3 xl:py-4 text-[16px] xl:text-[18px] font-bold text-white shadow-[0_8px_25px_rgba(181,195,169,0.45)] transition-all hover:scale-105"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ duration: 0.3, ease: EASE }}
+            className="desktop-order-btn rounded-full bg-[#B5C3A9] px-6 xl:px-8 py-3 xl:py-4 text-[16px] xl:text-[18px] font-bold text-white shadow-[0_8px_25px_rgba(181,195,169,0.45)]"
           >
             СДЕЛАТЬ ЗАКАЗ
-          </button>
+          </motion.button>
 
           <button
-            className="mobile-burger"
+            className="mobile-burger transition-transform duration-200 active:scale-90"
             onClick={() => setMenuOpen(true)}
             aria-label="Открыть меню"
           >
@@ -107,123 +130,124 @@ export default function Header() {
         </div>
       </header>
 
-    {menuOpen && (
-  <div
-    className="fixed inset-0 z-[999] bg-black/40 backdrop-blur-sm"
-    onClick={() => setMenuOpen(false)}
-  >
-    <div
-      className="
-        absolute
-        right-0
-        top-0
-        h-full
-        w-[340px]
-        bg-white/95
-        backdrop-blur-xl
-        p-8
-        shadow-[0_0_50px_rgba(0,0,0,0.15)]
-      "
-      onClick={(e) => e.stopPropagation()}
-    >
-      <button
-        onClick={() => setMenuOpen(false)}
-        className="
-          mb-10
-          text-4xl
-          text-[#465A45]
-          transition
-          hover:rotate-90
-        "
-      >
-        ✕
-      </button>
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35, ease: EASE }}
+            className="fixed inset-0 z-[999] bg-black/40 backdrop-blur-sm"
+            onClick={() => setMenuOpen(false)}
+          >
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.5, ease: EASE }}
+              className="
+                absolute
+                right-0
+                top-0
+                h-full
+                w-[340px]
+                bg-white/95
+                backdrop-blur-xl
+                p-8
+                shadow-[0_0_50px_rgba(0,0,0,0.15)]
+              "
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setMenuOpen(false)}
+                className="
+                  mb-10
+                  text-4xl
+                  text-[#465A45]
+                  transition-transform
+                  duration-300
+                  hover:rotate-90
+                "
+              >
+                ✕
+              </button>
 
-      <div className="mt-6 flex flex-col gap-10">
-        <a
-          href="#about"
-          onClick={() => setMenuOpen(false)}
-          className="
-            text-[28px]
-            font-bold
-            text-[#465A45]
-            transition-all
-            hover:translate-x-2
-          "
-        >
-          О НАС
-        </a>
+              <motion.div
+                variants={drawerContainerVariants}
+                initial="hidden"
+                animate="visible"
+                className="mt-6 flex flex-col gap-10"
+              >
+                {drawerLinks.map((link) => (
+                  <motion.a
+                    key={link.href}
+                    variants={drawerItemVariants}
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="
+                      text-[28px]
+                      font-bold
+                      text-[#465A45]
+                      transition-transform
+                      duration-300
+                      hover:translate-x-2
+                    "
+                  >
+                    {link.label}
+                  </motion.a>
+                ))}
+              </motion.div>
 
-        <a
-          href="#packages"
-          onClick={() => setMenuOpen(false)}
-          className="
-            text-[28px]
-            font-bold
-            text-[#465A45]
-            transition-all
-            hover:translate-x-2
-          "
-        >
-          ПАКЕТЫ
-        </a>
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.4, ease: EASE }}
+                className="mt-12 border-t border-[#D8E2D1] pt-8"
+              >
+                <p className="mb-3 text-sm uppercase tracking-[3px] text-[#8FA989]">
+                  Заказать кейтеринг
+                </p>
 
-        <a
-          href="#menu"
-          onClick={() => setMenuOpen(false)}
-          className="
-            text-[28px]
-            font-bold
-            text-[#465A45]
-            transition-all
-            hover:translate-x-2
-          "
-        >
-          МЕНЮ
-        </a>
-      </div>
+                <a
+                  href="tel:+79132204383"
+                  className="
+                    block
+                    text-[24px]
+                    font-bold
+                    text-[#465A45]
+                  "
+                >
+                  8-913-220-43-83
+                </a>
 
-      <div className="mt-12 border-t border-[#D8E2D1] pt-8">
-        <p className="mb-3 text-sm uppercase tracking-[3px] text-[#8FA989]">
-          Заказать кейтеринг
-        </p>
+                <button
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setIsModalOpen(true);
+                  }}
+                  className="
+                    mt-6
+                    w-full
+                    rounded-full
+                    bg-[#B5C3A9]
+                    py-4
+                    text-lg
+                    font-bold
+                    text-white
+                    transition-transform
+                    duration-300
+                    hover:scale-105
+                    active:scale-95
+                  "
+                >
+                  СДЕЛАТЬ ЗАКАЗ
+                </button>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-        <a
-          href="tel:+79132204383"
-          className="
-            block
-            text-[24px]
-            font-bold
-            text-[#465A45]
-          "
-        >
-          8-913-220-43-83
-        </a>
-
-        <button
-          onClick={() => {
-            setMenuOpen(false);
-            setIsModalOpen(true);
-          }}
-          className="
-            mt-6
-            w-full
-            rounded-full
-            bg-[#B5C3A9]
-            py-4
-            text-lg
-            font-bold
-            text-white
-            transition-all
-            hover:scale-105
-          "
-        >
-          СДЕЛАТЬ ЗАКАЗ
-        </button>
-      </div>
-    </div>
-  </div>
-)}
       <OrderModal
         open={isModalOpen}
         onClose={() => setIsModalOpen(false)}

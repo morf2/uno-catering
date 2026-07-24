@@ -10,22 +10,28 @@ import "swiper/css/pagination";
 export default function PackagesSection() {
   return (
     <section id="packages" className="mx-auto max-w-[1440px] px-6 py-[120px]">
-      <div className="text-center">
-        <h2 className="text-[96px] font-bold leading-[90%] tracking-[-0.07em] text-[#465A45]">
+      <motion.div
+        initial={{ opacity: 0, y: 36 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className="text-center"
+      >
+        <h2 className="text-[48px] md:text-[72px] xl:text-[96px] font-bold leading-[90%] tracking-[-0.07em] text-[#465A45]">
           ДОСТУПНЫЕ
         </h2>
 
-        <h2 className="text-[96px] font-bold leading-[90%] tracking-[-0.07em] text-[#A7BB9D]">
+        <h2 className="text-[48px] md:text-[72px] xl:text-[96px] font-bold leading-[90%] tracking-[-0.07em] text-[#A7BB9D]">
           ПАКЕТЫ
         </h2>
 
-        <p className="mt-6 text-[28px] font-medium text-[#5E675B]">
+        <p className="mt-6 text-[18px] md:text-[24px] xl:text-[28px] font-medium text-[#5E675B]">
           Пакеты на все случаи жизни
         </p>
-      </div>
+      </motion.div>
 
       {/* Десктопная сетка (видна только на xl) */}
-      <div className="mt-20 hidden xl:grid grid-cols-2 gap-8 justify-items-center">
+      <div className="mt-20 hidden xl:grid grid-cols-3 gap-10 justify-items-center">
         <PackageCard
           title="STANDART"
           price="5500р"
@@ -63,44 +69,6 @@ export default function PackagesSection() {
             "Десерт",
           ]}
         />
-
-        {/* Блок преимуществ (десктоп) */}
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          whileHover={{ y: -6, scale: 1.02 }}
-          className="
-            w-full max-w-[560px] min-h-[500px]
-            rounded-[50px]
-            bg-[#85A182]/75
-            backdrop-blur-md
-            border border-white/10
-            p-6 md:p-8 lg:p-12
-          "
-        >
-          <h3
-            className="
-              text-[28px]
-              sm:text-[34px]
-              md:text-[42px]
-              lg:text-[48px]
-              font-bold
-              leading-[0.9]
-              text-white
-            "
-          >
-            ПРЕИМУЩЕ
-            <br />
-            СТВА
-          </h3>
-          <div className="mt-8 space-y-6 text-[18px] lg:text-[22px] leading-[110%] text-white">
-            <p><span className="font-bold">Бесплатная</span> дегустация выбранных блюд</p>
-            <p><span className="font-bold">Фуршет в подарок</span> к пакетам LUXE и PREMIUM</p>
-            <p><span className="font-bold">Все прозрачно</span> — дополнительных расходов не будет</p>
-          </div>
-        </motion.div>
       </div>
 
       {/* Слайдер для планшетов и мобильных (виден только до xl) */}
@@ -169,67 +137,6 @@ export default function PackagesSection() {
               ]}
             />
           </SwiperSlide>
-
-          {/* Блок преимуществ в слайдере */}
-          <SwiperSlide>
-            <motion.div
-              className="
-                w-full
-                max-w-[100%]
-                min-h-[420px]
-                rounded-[50px]
-                bg-[#85A182]/75
-                backdrop-blur-md
-                border border-white/10
-                p-6 md:p-8 lg:p-12
-              "
-            >
-              <h3
-                className="
-                  text-[28px]
-                  sm:text-[34px]
-                  md:text-[42px]
-                  lg:text-[48px]
-                  font-bold
-                  leading-[0.9]
-                  text-white
-                "
-              >
-                ПРЕИМУЩЕ
-                <br />
-                СТВА
-              </h3>
-
-              <div
-                className="
-                  mt-8
-                  space-y-6
-                  text-[18px]
-                  sm:text-[22px]
-                  leading-[110%]
-                  text-white
-                "
-              >
-                <p>
-                  <span className="font-bold">Бесплатная</span>
-                  {" "}
-                  дегустация выбранных блюд
-                </p>
-
-                <p>
-                  <span className="font-bold">Фуршет в подарок</span>
-                  {" "}
-                  к пакетам LUXE и PREMIUM
-                </p>
-
-                <p>
-                  <span className="font-bold">Все прозрачно</span>
-                  {" "}
-                  — дополнительных расходов не будет
-                </p>
-              </div>
-            </motion.div>
-          </SwiperSlide>
         </Swiper>
       </div>
     </section>
@@ -247,37 +154,53 @@ type PackageCardProps = {
 function PackageCard({ title, price, items, darkTitle, darkPrice }: PackageCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      whileHover={{ y: -12, scale: 1.04 }}
+      initial={{ opacity: 0, y: 50, filter: "blur(6px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -10, scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
       className="
+        group
         w-full
         max-w-[560px]
-        min-h-[500px]
+        min-h-[520px]
 
         relative
         overflow-hidden
 
         rounded-[50px]
 
-        bg-[#85A182]/75
+        bg-gradient-to-b from-[#8FAB8C]/80 to-[#6E8D6B]/80
         backdrop-blur-md
 
-        border border-white/10
+        border border-white/15
 
-        px-7
-        pt-7
-        pb-[80px]
+        shadow-[0_20px_45px_rgba(70,90,69,0.18)]
+        transition-shadow duration-500
+        hover:shadow-[0_40px_80px_rgba(70,90,69,0.32)]
+
+        px-8
+        pt-8
+        pb-[96px]
       "
     >
+      {/* Мягкий блик при наведении */}
+      <div
+        aria-hidden
+        className="
+          pointer-events-none absolute inset-0 -translate-x-full
+          bg-gradient-to-r from-transparent via-white/15 to-transparent
+          transition-transform duration-[1100ms] ease-out
+          group-hover:translate-x-full
+        "
+      />
+
       {/* Заголовок и цена */}
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+      <div className="relative flex flex-col sm:flex-row sm:justify-between sm:items-start xl:flex-col xl:items-center gap-2 xl:gap-1 xl:text-center">
         <h3
           className={`
-            text-[42px] sm:text-[72px]
+            text-[42px] sm:text-[72px] xl:text-[52px]
             font-bold tracking-[-0.07em] leading-none
             ${darkTitle ? "text-[#465A45]" : "text-white"}
           `}
@@ -287,7 +210,7 @@ function PackageCard({ title, price, items, darkTitle, darkPrice }: PackageCardP
 
         <span
           className={`
-            text-[38px] sm:text-[58px]
+            text-[38px] sm:text-[58px] xl:text-[36px]
             font-bold tracking-[-0.07em]
             ${darkPrice ? "text-[#465A45]" : "text-white"}
           `}
@@ -296,8 +219,11 @@ function PackageCard({ title, price, items, darkTitle, darkPrice }: PackageCardP
         </span>
       </div>
 
+      {/* Разделитель */}
+      <div className="relative mx-auto mt-6 h-px w-full max-w-[220px] bg-white/20" />
+
       {/* Контент */}
-      <div className="mt-4 text-center">
+      <div className="relative mt-6 text-center">
         {items.map((item, index) => (
           <p
             key={index}
@@ -321,7 +247,7 @@ function PackageCard({ title, price, items, darkTitle, darkPrice }: PackageCardP
         className="
           absolute
           left-1/2
-          bottom-6 sm:bottom-8
+          bottom-7 sm:bottom-9
           -translate-x-1/2
           w-[200px] sm:w-[240px]
           h-[48px] sm:h-[58px]
@@ -329,7 +255,8 @@ function PackageCard({ title, price, items, darkTitle, darkPrice }: PackageCardP
           border-[3px] border-white
           text-[14px] sm:text-[18px] font-bold text-white
           transition-all duration-300
-          hover:bg-white hover:text-[#465A45]
+          hover:scale-105 hover:bg-white hover:text-[#465A45]
+          active:scale-95
         "
       >
         ВЫБРАТЬ ПАКЕТ

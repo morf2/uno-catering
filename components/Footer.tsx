@@ -1,16 +1,35 @@
-import { FaTelegramPlane, FaVk } from "react-icons/fa";
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+
+// TODO: замените на реальный email, когда он будет предоставлен клиентом.
+const CONTACT_EMAIL = "info@example.com";
+const CONTACT_PHONE_DISPLAY = "8-913-220-43-83";
+const CONTACT_PHONE_HREF = "tel:+79132204383";
+
+const guestLinks = [
+  { label: "Меню", href: "/#menu" },
+  { label: "Политика конфиденциальности", href: "/privacy-policy" },
+  { label: "Пользовательское соглашение", href: "/terms" },
+];
 
 export default function Footer() {
   return (
-    <footer
+    <motion.footer
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       className="
         footer-section
         mt-[120px]
         w-full
-        min-h-[220px]
+        min-h-[260px]
         flex
         items-center
-        py-10
+        py-12 md:py-16
       "
       style={{
         background: "rgba(133,161,130,0.75)",
@@ -19,6 +38,7 @@ export default function Footer() {
     >
       <div
         className="
+          footer-wrapper
           mx-auto
           w-full
           max-w-[1440px]
@@ -29,90 +49,93 @@ export default function Footer() {
           flex-col
           md:flex-row
           items-center
+          md:items-start
           justify-between
-          gap-10
+          gap-12
+          md:gap-10
+          lg:gap-16
+          text-center
+          md:text-left
         "
       >
-        {/* Заголовок */}
-        <div>
-          <h2
-            className="
-              text-white
-              text-[42px]
-              md:text-[56px]
-              font-bold
-              tracking-[-0.04em]
-            "
-          >
-            Контакты
-          </h2>
+        {/* Гостям */}
+        <div className="footer-guests flex flex-col items-center md:items-start">
+          <h3 className="text-white text-[24px] md:text-[28px] font-bold tracking-[-0.02em]">
+            Гостям
+          </h3>
+
+          <nav className="mt-6 flex flex-col items-center md:items-start gap-4">
+            {guestLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="group relative text-white/85 text-[16px] md:text-[18px] transition-colors duration-300 hover:text-white"
+              >
+                {link.label}
+                <span className="absolute -bottom-1 left-0 h-px w-0 bg-white transition-all duration-300 ease-out group-hover:w-full" />
+              </Link>
+            ))}
+          </nav>
         </div>
 
-        {/* Правая колонка */}
-        <div className="flex flex-col items-center md:items-end">
+        {/* Логотип */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, delay: 0.2 }}
+          className="footer-logo order-first md:order-none md:self-center"
+        >
+          {/* TODO: заменить на новый логотип, когда он будет готов */}
+          <Link href="/">
+            <Image
+              src="/images/logo.png"
+              alt="UNO Caffe"
+              width={72}
+              height={72}
+              style={{ width: "auto", height: "auto" }}
+              className="transition-transform duration-500 hover:scale-105"
+            />
+          </Link>
+        </motion.div>
+
+        {/* Контакты */}
+        <div className="footer-contacts flex flex-col items-center md:items-end">
+          <h3 className="text-white text-[24px] md:text-[28px] font-bold tracking-[-0.02em]">
+            Контакты
+          </h3>
+
           <a
-            href="tel:+79132204383"
+            href={CONTACT_PHONE_HREF}
             className="
+              mt-6
               text-white
-              text-[28px]
-              md:text-[56px]
+              text-[26px] md:text-[36px]
               font-bold
               tracking-[-0.04em]
-              transition-opacity
+              transition-all
+              duration-300
               hover:opacity-80
             "
           >
-            8-913-220-43-83
+            {CONTACT_PHONE_DISPLAY}
           </a>
 
-          <div className="mt-6 flex items-center gap-6">
-            <a
-              // href="https://t.me/USERNAME"
-              target="_blank"
-              className="
-                text-white
-                text-[34px]
-                transition-all
-                hover:scale-110
-              "
-            >
-              <FaTelegramPlane />
-            </a>
-
-            <a
-              // href="ССЫЛКА_НА_MAX"
-              target="_blank"
-              className="
-                text-white
-                text-[18px]
-                font-bold
-                border
-                border-white/40
-                px-4
-                py-2
-                rounded-full
-                transition-all
-                hover:bg-white/10
-              "
-            >
-              MAX
-            </a>
-
-            <a
-              // href="https://vk.com/USERNAME"
-              target="_blank"
-              className="
-                text-white
-                text-[34px]
-                transition-all
-                hover:scale-110
-              "
-            >
-              <FaVk />
-            </a>
-          </div>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="
+              mt-3
+              text-white/85
+              text-[16px] md:text-[18px]
+              transition-all
+              duration-300
+              hover:text-white
+            "
+          >
+            {CONTACT_EMAIL}
+          </a>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }
