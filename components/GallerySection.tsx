@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import GalleryLightbox from "./GalleryLightbox";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const AUTOPLAY_INTERVAL = 4800;
@@ -61,6 +62,7 @@ const cardVariants: Variants = {
 export default function GallerySection() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [activeQuoteIndex, setActiveQuoteIndex] = useState(0);
+  const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
   const [isStripHovering, setIsStripHovering] = useState(false);
   const [restartKey, setRestartKey] = useState(0);
   const reduceMotion = useReducedMotion();
@@ -197,7 +199,7 @@ export default function GallerySection() {
                 custom={custom}
                 variants={cardVariants}
                 transition={{ duration: 0.7, ease: EASE }}
-                style={{ marginLeft: index === 0 ? 0 : -137 }}
+                style={{ marginLeft: index === 0 ? 0 : -112 }}
                 className="w-[210px]"
                 onMouseEnter={() => {
                   setHoveredIndex(index);
@@ -205,8 +207,9 @@ export default function GallerySection() {
                 }}
               >
                 <div
+                  onClick={() => setLightboxImage({ src: item.image, alt: item.caption })}
                   className={`
-                    overflow-hidden rounded-[28px] transition-shadow duration-500
+                    overflow-hidden rounded-[28px] cursor-pointer transition-shadow duration-500
                     ${isHovered
                       ? "shadow-[0_40px_70px_rgba(70,90,69,0.4)]"
                       : "shadow-[0_10px_25px_rgba(70,90,69,0.18)]"
@@ -356,6 +359,8 @@ export default function GallerySection() {
           </div>
         </div>
       </div>
+
+      <GalleryLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
     </section>
   );
 }

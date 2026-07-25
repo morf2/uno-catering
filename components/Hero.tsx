@@ -148,7 +148,7 @@ export default function Hero() {
                 height={226}
                 quality={95}
                 sizes="(max-width: 1279px) 70vw, 0px"
-                className="h-auto w-full rounded-[32px] shadow-[0_20px_45px_rgba(70,90,69,0.28)]"
+                className="h-auto w-full rounded-[32px] shadow-[0_18px_30px_-14px_rgba(70,90,69,0.45)]"
               />
             </motion.div>
           ))}
@@ -196,7 +196,7 @@ export default function Hero() {
               height={226}
               quality={95}
               sizes="(min-width: 1280px) 486px, 0px"
-              className="h-auto w-full rounded-[36px] shadow-[0_28px_65px_rgba(70,90,69,0.3)] transition-shadow duration-500 hover:shadow-[0_35px_80px_rgba(70,90,69,0.4)]"
+              className="h-auto w-full rounded-[36px] shadow-[0_22px_38px_-16px_rgba(70,90,69,0.5)] transition-shadow duration-500 hover:shadow-[0_30px_48px_-16px_rgba(70,90,69,0.55)]"
             />
           </motion.div>
         ))}
