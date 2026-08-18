@@ -40,7 +40,7 @@ const paragraphVariants = {
 
 export default function ConditionsSection() {
   return (
-    <section className="conditions-section mx-auto max-w-[1440px] px-6 md:px-[60px] py-[120px]">
+    <section id="conditions" className="conditions-section mx-auto max-w-[1440px] px-6 md:px-[60px] py-[120px]">
       <h2 className="text-center text-[48px] md:text-[72px] xl:text-[96px] font-bold leading-[90%] tracking-[-0.07em] text-[#465A45] mb-10 md:mb-[40px]">
         УСЛОВИЯ
       </h2>
@@ -55,11 +55,12 @@ export default function ConditionsSection() {
           className="conditions-image group w-full max-w-[420px] md:max-w-none md:w-[300px] xl:w-[350px] shrink-0 overflow-hidden rounded-[32px] md:rounded-[48px] shadow-[0_20px_50px_rgba(70,90,69,0.18)]"
         >
           <Image
-            src="/images/chef.png"
-            alt="Шеф-повар"
-            width={420}
-            height={560}
-            className="w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+            src="/images/conditions-organizer.jpg"
+            alt="Организатор Ternov Catering на площадке"
+            width={960}
+            height={1280}
+            sizes="(max-width: 768px) 100vw, 350px"
+            className="aspect-[3/4] h-auto w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
         </motion.div>
 

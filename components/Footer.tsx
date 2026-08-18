@@ -18,6 +18,7 @@ const guestLinks = [
 export default function Footer() {
   return (
     <motion.footer
+      id="footer"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
@@ -86,15 +87,18 @@ export default function Footer() {
           transition={{ duration: 1, delay: 0.2 }}
           className="footer-logo order-first md:order-none md:self-center"
         >
-          {/* TODO: заменить на новый логотип, когда он будет готов */}
-          <Link href="/">
+          <Link
+            href="/"
+            aria-label="Ternov Catering"
+            className="brand-logo-frame relative block h-[68px] w-[240px] overflow-hidden sm:h-[78px] sm:w-[280px]"
+          >
             <Image
-              src="/images/logo.png"
-              alt="UNO Caffe"
-              width={72}
-              height={72}
-              style={{ width: "auto", height: "auto" }}
-              className="transition-transform duration-500 hover:scale-105"
+              src="/images/ternov-catering-logo.png"
+              alt="Ternov Catering"
+              width={1500}
+              height={1500}
+              sizes="(max-width: 640px) 240px, 280px"
+              className="h-full w-full object-cover mix-blend-multiply transition-transform duration-500 hover:scale-[1.02]"
             />
           </Link>
         </motion.div>

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import OrderModal from "./OrderModal";
@@ -82,17 +83,30 @@ export default function Header() {
             ${scrolled ? "py-3" : "py-5"}
           `}
         >
-          <a href="/" className="flex-shrink-0">
-            <Image
-              src="/images/logo.png"
-              alt="UNO Caffe"
-              width={scrolled ? 60 : 88}
-              height={scrolled ? 60 : 88}
-              priority
-              style={{ width: "auto", height: "auto" }}
-              className="transition-all duration-500"
-            />
-          </a>
+          <Link
+            href="/"
+            aria-label="Ternov Catering"
+            className="flex-shrink-0"
+          >
+            <span
+              className={`brand-logo-frame relative block overflow-hidden transition-all duration-500 ${
+                scrolled
+                  ? "h-[38px] w-[136px] md:h-[44px] md:w-[158px]"
+                  : "h-[48px] w-[168px] md:h-[58px] md:w-[208px]"
+              }`}
+            >
+              <Image
+                src="/images/ternov-catering-logo.png"
+                alt="Ternov Catering"
+                width={1500}
+                height={1500}
+                preload
+                sizes="(max-width: 768px) 168px, 208px"
+                className="h-full w-full object-cover mix-blend-multiply"
+              />
+              <span className="brand-logo-sheen" aria-hidden="true" />
+            </span>
+          </Link>
 
           <nav className="desktop-menu items-center gap-8">
             <a href="#about" className="text-[18px] xl:text-[22px] font-bold text-[#465A45] transition-opacity duration-300 hover:opacity-70">

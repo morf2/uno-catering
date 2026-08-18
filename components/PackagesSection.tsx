@@ -7,6 +7,26 @@ import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 
+const STANDARD_ITEMS = [
+  "Фуршет Основное блюдо Салат",
+  "7 видов холодных закусок",
+  "Горячее блюдо на общий стол",
+];
+
+const PREMIUM_ITEMS = [
+  "Фуршет Основное блюдо Салат",
+  "7 видов холодных закусок",
+  "Горячее блюдо на общий стол",
+];
+
+const LUXE_ITEMS = [
+  "Основное блюдо",
+  "7 видов холодных закусок",
+  "Горячее блюдо на общий стол",
+  "Гриль на общий стол",
+  "Десерт",
+];
+
 export default function PackagesSection() {
   return (
     <section id="packages" className="mx-auto max-w-[1440px] px-6 py-[120px]">
@@ -36,38 +56,21 @@ export default function PackagesSection() {
           title="STANDART"
           price="5500р"
           darkPrice
-          items={[
-            "Фуршет   Основное блюдо   Салат",
-            "7 видов холодных закусок",
-            "Горячее блюдо на общий стол",
-          ]}
+          items={STANDARD_ITEMS}
         />
 
         <PackageCard
           title="PREMIUM"
           price="7500р"
           darkTitle
-          items={[
-            "Фуршет   Основное блюдо   Салат",
-            "7 видов холодных закусок",
-            "Горячее блюдо на общий стол",
-            "Гриль на общий стол",
-            "Десерт",
-            "Рыба и мясо",
-          ]}
+          items={PREMIUM_ITEMS}
         />
 
         <PackageCard
           title="LUXE"
           price="6500р"
           darkPrice
-          items={[
-            "Основное блюдо",
-            "7 видов холодных закусок",
-            "Горячее блюдо на общий стол",
-            "Гриль на общий стол",
-            "Десерт",
-          ]}
+          items={LUXE_ITEMS}
         />
       </div>
 
@@ -99,11 +102,7 @@ export default function PackagesSection() {
               title="STANDART"
               price="5500р"
               darkPrice
-              items={[
-                "Фуршет Основное блюдо Салат",
-                "7 видов холодных закусок",
-                "Горячее блюдо на общий стол",
-              ]}
+              items={STANDARD_ITEMS}
             />
           </SwiperSlide>
 
@@ -112,14 +111,7 @@ export default function PackagesSection() {
               title="PREMIUM"
               price="7500р"
               darkTitle
-              items={[
-                "Фуршет Основное блюдо Салат",
-                "7 видов холодных закусок",
-                "Горячее блюдо на общий стол",
-                "Гриль на общий стол",
-                "Десерт",
-                "Рыба и мясо",
-              ]}
+              items={PREMIUM_ITEMS}
             />
           </SwiperSlide>
 
@@ -128,13 +120,7 @@ export default function PackagesSection() {
               title="LUXE"
               price="6500р"
               darkPrice
-              items={[
-                "Основное блюдо",
-                "7 видов холодных закусок",
-                "Горячее блюдо на общий стол",
-                "Гриль на общий стол",
-                "Десерт",
-              ]}
+              items={LUXE_ITEMS}
             />
           </SwiperSlide>
         </Swiper>
@@ -171,14 +157,7 @@ function PackageCard({ title, price, items, darkTitle, darkPrice }: PackageCardP
 
         rounded-[50px]
 
-        bg-gradient-to-b from-[#8FAB8C]/80 to-[#6E8D6B]/80
-        backdrop-blur-md
-
-        border border-white/15
-
-        shadow-[0_20px_45px_rgba(70,90,69,0.18)]
-        transition-shadow duration-500
-        hover:shadow-[0_40px_80px_rgba(70,90,69,0.32)]
+        bg-gradient-to-b from-[#A5BDA2] to-[#87A184]
 
         px-8
         pt-8

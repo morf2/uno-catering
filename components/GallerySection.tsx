@@ -9,9 +9,32 @@ import GalleryLightbox from "./GalleryLightbox";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const AUTOPLAY_INTERVAL = 4800;
 
-// TODO: замените временные подписи/фразы и фото на финальные, когда будут
-// готовы реальные кадры с мероприятий — структура данных не потребует правок вёрстки.
 const galleryItems = [
+  {
+    image: "/images/event-canapes.jpg",
+    caption: "Авторская подача",
+    quote: "Вкус и подача становятся частью атмосферы события.",
+  },
+  {
+    image: "/images/event-buffet.jpg",
+    caption: "Фуршетная линия",
+    quote: "Продумываем пространство, сервировку и каждую деталь подачи.",
+  },
+  {
+    image: "/images/event-team.jpg",
+    caption: "Команда на площадке",
+    quote: "Сервис начинается задолго до прихода первого гостя.",
+  },
+  {
+    image: "/images/event-service.jpg",
+    caption: "Внимание к деталям",
+    quote: "Команда рядом, чтобы праздник проходил легко.",
+  },
+  {
+    image: "/images/event-atmosphere.jpg",
+    caption: "Атмосфера вечера",
+    quote: "Создаём не только меню, но и настроение события.",
+  },
   { image: "/images/hero-1.png", caption: "Фуршетная подача", quote: "Мы создаём. Вы отдыхаете. Просто приезжайте." },
   { image: "/images/hero-2.png", caption: "Авторская закуска", quote: "Всё уже готово. Вам остаётся только наслаждаться." },
   { image: "/images/hero-3.png", caption: "Сервировка стола", quote: "Пока мы работаем — вы отдыхаете. Просто приезжайте." },
@@ -32,23 +55,27 @@ type CardCustom = {
   isHovered: boolean;
   anyHovered: boolean;
   zIndex: number;
+  reduceMotion: boolean;
 };
 
 const fanContainerVariants: Variants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+    transition: { staggerChildren: 0.05, delayChildren: 0.1 },
   },
 };
 
 const cardVariants: Variants = {
-  hidden: (c: CardCustom) => ({
-    opacity: 0,
-    scale: 0.5,
-    rotate: c.rotation * 2,
-    y: c.restY + 70,
-    filter: "blur(4px)",
-  }),
+  hidden: (c: CardCustom) =>
+    c.reduceMotion
+      ? { opacity: 0 }
+      : {
+          opacity: 0,
+          scale: 0.72,
+          rotate: c.rotation * 1.35,
+          y: c.restY + 42,
+          filter: "blur(3px)",
+        },
   visible: (c: CardCustom) => ({
     opacity: 1,
     scale: c.isHovered ? 1.22 : c.anyHovered ? 0.93 : 1,
@@ -191,6 +218,7 @@ export default function GallerySection() {
               isHovered,
               anyHovered: hoveredIndex !== null,
               zIndex: isHovered ? 50 : index,
+              reduceMotion: Boolean(reduceMotion),
             };
 
             return (
@@ -198,9 +226,9 @@ export default function GallerySection() {
                 key={item.image}
                 custom={custom}
                 variants={cardVariants}
-                transition={{ duration: 0.7, ease: EASE }}
-                style={{ marginLeft: index === 0 ? 0 : -112 }}
-                className="w-[210px]"
+                transition={{ duration: reduceMotion ? 0 : 0.7, ease: EASE }}
+                style={{ marginLeft: index === 0 ? 0 : -145 }}
+                className="w-[200px]"
                 onMouseEnter={() => {
                   setHoveredIndex(index);
                   setActiveQuoteIndex(index);
@@ -208,13 +236,7 @@ export default function GallerySection() {
               >
                 <div
                   onClick={() => setLightboxImage({ src: item.image, alt: item.caption })}
-                  className={`
-                    overflow-hidden rounded-[28px] cursor-pointer transition-shadow duration-500
-                    ${isHovered
-                      ? "shadow-[0_40px_70px_rgba(70,90,69,0.4)]"
-                      : "shadow-[0_10px_25px_rgba(70,90,69,0.18)]"
-                    }
-                  `}
+                  className="group relative overflow-hidden rounded-[28px] cursor-pointer"
                 >
                   <Image
                     src={item.image}
@@ -226,6 +248,7 @@ export default function GallerySection() {
                       filter: isHovered ? "saturate(1.12) brightness(1.03)" : "saturate(1) brightness(1)",
                     }}
                   />
+                  <span className="gallery-card-sheen" aria-hidden="true" />
                 </div>
 
                 <motion.p
@@ -264,22 +287,21 @@ export default function GallerySection() {
             {galleryItems.map((item, index) => (
               <motion.div
                 key={item.image}
-                initial={{ opacity: 0, y: 40 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.7, delay: (index % 3) * 0.08, ease: EASE }}
-                whileTap={{ scale: 0.97 }}
+                transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : (index % 3) * 0.08, ease: EASE }}
+                whileTap={reduceMotion ? undefined : { scale: 0.96 }}
                 ref={(el) => {
                   mobileItemRefs.current[index] = el;
                 }}
-                className="relative snap-center shrink-0 w-[60vw] max-w-[300px] overflow-hidden rounded-[32px] shadow-[0_20px_45px_rgba(70,90,69,0.22)]"
+                className="relative snap-center shrink-0 w-[60vw] max-w-[300px] overflow-hidden rounded-[32px]"
               >
                 <Image
                   src={item.image}
                   alt={item.caption}
                   width={380}
                   height={470}
-                  loading="eager"
                   className="aspect-[4/5] h-auto w-full object-cover"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
@@ -320,9 +342,7 @@ export default function GallerySection() {
             gallery-quote-card
             hidden xl:flex
             w-[320px] shrink-0
-            rounded-[40px] bg-white/90 backdrop-blur-md
-            border border-[#E3E9DF]
-            shadow-[0_20px_50px_rgba(70,90,69,0.12)]
+            rounded-[40px] bg-white/90
             p-9
             flex-col
             gap-5

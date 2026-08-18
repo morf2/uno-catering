@@ -51,6 +51,9 @@ export default function OrderModal({
           onClick={onClose}
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="order-modal-title"
             initial={{ opacity: 0, scale: 0.92, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -89,7 +92,10 @@ export default function OrderModal({
             </button>
 
             {/* Заголовок */}
-            <h2 className="text-[36px] md:text-[52px] font-bold leading-none">
+            <h2
+              id="order-modal-title"
+              className="text-[36px] md:text-[52px] font-bold leading-none"
+            >
               Хочешь сделать заказ?
             </h2>
 

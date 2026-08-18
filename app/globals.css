@@ -22,3 +22,68 @@ body {
   color: var(--foreground);
   font-family: var(--font-montserrat), sans-serif;
 }
+
+.brand-logo-frame {
+  isolation: isolate;
+}
+
+.brand-logo-sheen {
+  position: absolute;
+  inset: -35% auto -35% -35%;
+  width: 28%;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 30%,
+    rgba(255, 255, 255, 0.7) 50%,
+    rgba(255, 255, 255, 0.08) 70%,
+    transparent 100%
+  );
+  transform: translateX(-180%) rotate(8deg);
+  animation: ternov-logo-sheen 1.15s 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gallery-card-sheen {
+  position: absolute;
+  inset: -30% auto -30% -45%;
+  width: 35%;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 25%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.08) 75%,
+    transparent 100%
+  );
+  transform: translateX(-180%) rotate(8deg);
+  transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover > .gallery-card-sheen {
+  transform: translateX(560%) rotate(8deg);
+}
+
+@keyframes ternov-logo-sheen {
+  from {
+    transform: translateX(-180%) rotate(8deg);
+  }
+  to {
+    transform: translateX(620%) rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .brand-logo-sheen {
+    display: none;
+  }
+
+  .gallery-card-sheen {
+    transition: none;
+  }
+}

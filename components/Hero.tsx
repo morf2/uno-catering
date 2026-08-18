@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -9,6 +9,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
+import OrderModal from "./OrderModal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -36,6 +37,7 @@ function clearFilterOnComplete(node: HTMLDivElement | null) {
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
+  const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const desktopPlateRefs = useRef<Array<HTMLDivElement | null>>([]);
   const mobilePlateRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -62,12 +64,13 @@ export default function Hero() {
   };
 
   return (
-    <section
-      ref={sectionRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="hero-section relative min-h-screen overflow-hidden pt-[220px]"
-    >
+    <>
+      <section
+        ref={sectionRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="hero-section relative min-h-screen overflow-hidden pt-[220px]"
+      >
       <div className="hero-content-wrap relative z-10 mx-auto max-w-[1440px] px-6 md:px-8">
         {/* Текстовая колонка */}
         <div className="hero-content max-w-[650px]">
@@ -98,6 +101,9 @@ export default function Hero() {
           </motion.p>
 
           <motion.button
+            type="button"
+            onClick={() => setIsOrderModalOpen(true)}
+            aria-haspopup="dialog"
             initial={reduceMotion ? false : { opacity: 0, y: 22, scale: 0.92 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.7, delay: 1.05, ease: EASE }}
@@ -201,6 +207,13 @@ export default function Hero() {
           </motion.div>
         ))}
       </motion.div>
-    </section>
+
+      </section>
+
+      <OrderModal
+        open={isOrderModalOpen}
+        onClose={() => setIsOrderModalOpen(false)}
+      />
+    </>
   );
 }
